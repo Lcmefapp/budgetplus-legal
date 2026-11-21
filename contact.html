@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget+ — Contact</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px; margin: 0 auto; padding: 32px 20px 64px;
+    line-height: 1.6; color: #1c1c2e; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #eee; background: #131320; }
+    h1, h2, h3, summary { color: #fff; }
+  }
+  h1 { font-size: 1.8em; margin-bottom: 4px; }
+  h2 { font-size: 1.2em; margin-top: 36px; color: #5E5CE6; }
+  .lang { color: #888; font-size: 0.9em; margin-bottom: 24px; }
+  details { margin: 10px 0; border: 1px solid rgba(128,128,128,0.25); border-radius: 10px; padding: 10px 16px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { margin: 10px 0 4px; }
+  a { color: #5E5CE6; }
+  .contact { background: rgba(94, 92, 230, 0.08); border-left: 4px solid #5E5CE6;
+             padding: 14px 18px; border-radius: 8px; margin-top: 32px; }
+  .site-nav { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; font-size:0.92em;
+              padding-bottom:14px; margin-bottom:24px; border-bottom:1px solid rgba(128,128,128,0.25); }
+  .site-nav .brand { font-weight:700; color:#5E5CE6; text-decoration:none; margin-right:auto; }
+  .site-nav a { text-decoration:none; }
+  .site-nav a.active { font-weight:600; text-decoration:underline; }
+  .site-footer { margin-top:48px; padding-top:14px; border-top:1px solid rgba(128,128,128,0.25);
+                 font-size:0.85em; color:#888; }
+  form { display:grid; gap:14px; margin-top:20px; }
+  label { font-weight:600; font-size:0.95em; display:grid; gap:6px; }
+  input, select, textarea { font:inherit; padding:10px 12px; border-radius:10px;
+    border:1px solid rgba(128,128,128,0.4); background:transparent; color:inherit; }
+  textarea { min-height:160px; resize:vertical; }
+  button { font:inherit; font-weight:600; padding:12px 18px; border:0; border-radius:12px;
+    background:#5E5CE6; color:#fff; cursor:pointer; justify-self:start; }
+  .hint { color:#888; font-size:0.88em; font-weight:400; }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="index.html">Budget+</a>
+  <a href="index.html">Confidentialité</a>
+  <a href="help.html">Aide</a>
+  <a href="terms.html">CGU / CGV</a>
+  <a href="contact.html" class="active">Contact</a>
+</nav>
+<h1>Nous contacter</h1>
+<p class="lang">Français · <a href="#english">English below</a></p>
+<p>Une question, un bug, une idée ? Remplissez ce formulaire : il prépare un e-mail dans votre
+messagerie, vous n'avez plus qu'à l'envoyer. Nous répondons généralement sous 48 h.</p>
+
+<form id="contact-form">
+  <label>Votre prénom
+    <input name="name" autocomplete="given-name" required>
+  </label>
+  <label>Sujet
+    <select name="topic">
+      <option>Question sur l'app</option>
+      <option>Signaler un bug</option>
+      <option>Achat / abonnement Premium</option>
+      <option>Synchronisation iCloud / partenaire</option>
+      <option>Suggestion</option>
+      <option>Données personnelles (RGPD)</option>
+      <option>Autre</option>
+    </select>
+  </label>
+  <label>Votre message
+    <textarea name="message" required placeholder="Décrivez votre demande. Pour un bug : ce que vous faisiez et ce qui s'est passé."></textarea>
+  </label>
+  <label>Modèle d'iPhone / version d'iOS <span class="hint">(facultatif, utile pour un bug)</span>
+    <input name="device" placeholder="ex. iPhone 15, iOS 26.1">
+  </label>
+  <button type="submit">Préparer l'e-mail</button>
+  <p class="hint">Rien n'est envoyé ni enregistré par ce site : le formulaire ouvre simplement votre
+  application de messagerie.</p>
+</form>
+
+<div class="contact">
+Vous préférez écrire directement ? <a href="mailto:LCMEF.app@gmail.com">LCMEF.app@gmail.com</a><br>
+Paiement ou remboursement : <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> (géré par Apple).
+</div>
+
+<h2 id="english">Contact us (English)</h2>
+<p>Questions, bugs or ideas? Use the form above (it opens your email app with a pre-filled
+message) or write to <a href="mailto:LCMEF.app@gmail.com">LCMEF.app@gmail.com</a>.
+For payment or refund issues, use <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+<footer class="site-footer">© 2026 Budget+ · LCMEF · <a href="contact.html">Contact</a> · <a href="index.html">Confidentialité</a> · <a href="terms.html">CGU</a></footer>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var subject = '[Budget+] ' + f.topic.value + ' - ' + f.name.value;
+  var body = f.message.value + '\n\n---\nPrénom : ' + f.name.value +
+             (f.device.value ? '\nAppareil : ' + f.device.value : '');
+  window.location.href = 'mailto:LCMEF.app@gmail.com?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
